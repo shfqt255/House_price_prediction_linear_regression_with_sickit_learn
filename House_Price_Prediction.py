@@ -2,6 +2,7 @@ import pandas as pd
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 data_frame=pd.read_csv("Cleaned_data_for_model.csv")
 print(data_frame.head())
 
@@ -79,4 +80,14 @@ User_prediction=standard_scaler.transform(User_predict)
 
 predicted_price=modal.predict(User_prediction)
 print("The price of your house is : ", predicted_price )
+
+Y_pred=modal.predict(X_test_scaled)
+mae=mean_absolute_error(Y_test, Y_pred)
+mse=mean_squared_error(Y_test, Y_pred)
+r2 = r2_score(Y_test, Y_pred)
+
+print("\nModel Performance:")
+print("Mean Absolute Error (MAE):", mae)
+print("Mean Squared Error (MSE):", mse)
+print("R² Score:", r2)
 
